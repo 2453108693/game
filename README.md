@@ -1,33 +1,40 @@
-﻿# wishygifts.com/bless.html 页面源码
+# Wishy Bless · 星河生日祝福
 
-来源: https://wishygifts.com/bless.html?from=shop&product=bless
-下载时间: 2026-12-16
+一个可以亲手布置的生日网页。从礼盒开场，到祝福小窗拼成爱心，再到星河蛋糕和贺卡。打开链接就能体验，不需要安装软件。
+
+**[打开在线生日网页](https://2453108693.github.io/game/)**
+
+## 怎么玩
+
+1. 点 **轻触开启惊喜**，看祝福小窗展开；出现生日卡片后，点 **轻触继续** 进入星河。
+2. 在星河里点 **组装我的蛋糕**，可选蛋糕层、奶油、装饰、写字、蜡烛和底盘，也可以试试随机组合。
+3. 点吹风图标吹灭蜡烛。想用吹气互动，可以主动打开麦克风并授权；不授权也能用按钮。
+4. 点铅笔图标打开定制面板，可以改祝福文案、背景、照片和音乐。使用本地草稿时，请在同一台设备和浏览器上继续编辑。
+
+## 本地运行
+
+下载或克隆仓库，保持目录结构不变，然后双击 `index.html` 或 `bless.html`。如果浏览器限制本地文件加载，或你要测试麦克风，可以在项目目录启动一个仅监听本机的静态服务器：
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+然后打开 `http://127.0.0.1:8000/`，推荐使用新版 Chrome 或 Edge。背景音乐需要一次点击才能播放，麦克风功能取决于浏览器和系统权限。
 
 ## 文件说明
 
-- bless.html              页面本体（1.3MB，内含样式、全部内联脚本，以及 iframe srcdoc 的"星河生日蛋糕"模板）
-- draft-runtime.js         草稿功能
-- audio-runtime.js         音乐/语音播放
-- locale-defaults.js       多语言默认文本
-- heart-bg-text.js         "爱心背景文字"手写字体预设（会读 heart-bg/*.jpg）
-- preview-runtime.js       预览计时与场景联动
-- heart-fireworks.js       爱心烟花
-- mobile-sheet.js          移动端底部面板
-- photo-gallery-runtime.js 照片相册
-- shop.js                  商店/订单/定制面板（bless.html 里动态加载）
-- opening-gift.png         开场礼盒（透明背景）
-- music/wishy-default.mp3  默认背景音乐
-- fonts/inter-latin-400.woff2  字体
-- heart-bg/*.jpg           节日手写图预设
+| 文件或目录 | 用途 |
+| --- | --- |
+| `index.html`、`bless.html` | 网站首页与祝福页；当前保持同一份页面内容 |
+| `opening-gift.png`、`heart-bg/` | 开场礼盒和节日背景 |
+| `music/`、`fonts/` | 默认背景音乐和本地字体 |
+| `heart-fireworks.js`、`heart-bg-text.js` | 爱心烟花和背景文字 |
+| `draft-runtime.js`、`audio-runtime.js`、`photo-gallery-runtime.js` | 草稿、音频和照片展示 |
+| `locale-defaults.js`、`mobile-sheet.js`、`preview-runtime.js` | 多语言默认文本、移动端面板与场景联动 |
+| `shop.js` | 上游页面保留的商店和定制相关脚本 |
 
-## 本地打开
+## 部署与来源
 
-完整解压后，双击 `bless.html`。请保留同目录中的脚本、图片、音乐和字体。建议使用支持 WebGL 2 的浏览器查看星河蛋糕。
-
-「回到首页」在 GitHub Pages 上返回项目首页；从文件打开时返回本地 `bless.html`。原包未包含商店后端。
-
-## 开场图
-
-使用内置图片编辑工具处理原始开场图，结果保存在 [opening-gift.png](opening-gift.png)。采用的提示词如下。
-
-> 仅删除底部的 Wishy 字样，补全被文字遮挡的礼盒底部。保留原图的礼盒、蓝紫色蝴蝶结、粉色爱心、光环和金色星星，保持构图、色彩、质感及透明背景。居中展示完整图案，边缘留少量透明空间，不添加任何文字、标记或其他物品。
+- 本仓库通过 GitHub Pages 从 `main` 分支根目录部署，无需构建。改动页面时同步更新 `index.html` 和 `bless.html`。
+- 本仓库只部署前端祝福页面，没有原站的商店、订单或支付后端。
+- 页面基于 [Wishy Gifts 的生日祝福页](https://wishygifts.com/bless.html) 整理。本仓库调整了开场素材、首页跳转和工具栏布局；原模板、图像、音乐和字体等第三方素材不因收录于本仓库而获得额外许可。
