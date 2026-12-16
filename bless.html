@@ -22,10 +22,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>琳琳生日快乐</title>
-<meta name="description" content="琳琳，生日快乐 🎂" />
-<meta property="og:title" content="琳琳生日快乐" />
-<meta property="og:description" content="琳琳，生日快乐 🎂" />
+<title>生日快乐 · 爱心 + 星河</title>
 <style>
 
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -456,7 +453,7 @@ body.building .build-dock.show{transform:translate(-50%,0)}
 </audio>
 <audio id="music-src" preload="none" style="display:none" src="music/wishy-default.mp3"></audio>
 <div id="final-card">
-  <div class="l1">琳琳生日快乐💖</div>
+  <div class="l1">生日快乐💖</div>
   <div class="l2">愿你新的一岁，继续闪闪发光</div>
   <button id="to-star">轻触继续</button>
 </div>
@@ -603,9 +600,9 @@ body.building .build-dock.show{transform:translate(-50%,0)}
   // 英文 / 日文界面里，作品自带的默认文字换成同一句的译文（WishyDefaults 对照表与后端一致，不算改字）。
   var ORIGINAL_POPUP = DEFAULT_POPUP;
   if (window.WishyDefaults) { DEFAULT_POPUP = WishyDefaults.text(DEFAULT_POPUP); DEFAULT_LETTER = WishyDefaults.text(DEFAULT_LETTER); }
-  var DEFAULTS = { heartTitle: "琳琳生日快乐💖", heartSub: "愿你新的一岁，继续闪闪发光", letter: DEFAULT_LETTER, cake: "galaxy", cakeHue: 220, photo: "", music: "", voice: "", noCard: false, heartFireworks: false,
+  var DEFAULTS = { heartTitle: "生日快乐💖", heartSub: "愿你新的一岁，继续闪闪发光", letter: DEFAULT_LETTER, cake: "galaxy", cakeHue: 220, photo: "", music: "", voice: "", noCard: false, heartFireworks: false,
     popupShape: "heart", popupColor: "mix", popupPat: "plain", popupTexts: DEFAULT_POPUP, bgMode: "img", bgColor: "pink", bgPat: "plain", heartBg: "",
-    photoStyle: "frame", photoCaption: "", gateImg: "", gateName: "琳琳生日快乐", letterMode: "word", letterAlign: "center", cardStyle: "glass", receiptDateTime: "", countdown: "off", cakeBg: "black", cakeBgImg: "", snow: "off" };
+    photoStyle: "frame", photoCaption: "", gateImg: "", gateName: "", letterMode: "word", letterAlign: "center", cardStyle: "glass", receiptDateTime: "", countdown: "off", cakeBg: "black", cakeBgImg: "", snow: "off" };
   if (window.WishyDefaults) Object.keys(DEFAULTS).forEach(function (key) { if (typeof DEFAULTS[key] === "string") DEFAULTS[key] = WishyDefaults.text(DEFAULTS[key]); });
   window.__wzDefaults = DEFAULTS; window.__wzState = function () { return S; };
   var SAVE_KEYS = ["bgTitle", "bgSub", "heartTitle", "heartSub", "letter", "cake", "cakeHue", "noCard", "heartFireworks", "build", "popupShape", "popupColor", "popupPat", "popupTexts", "bgMode", "bgColor", "bgPat", "photoStyle", "photoCaption", "gateName", "letterMode", "letterAlign", "cardStyle", "receiptDateTime", "countdown", "countdownOptIn", "cakeBg", "snow"];

@@ -1,8 +1,4 @@
-# 琳琳生日快乐 · Wishy 祝福页
-
-在线版：https://2453108693.github.io/game/
-
-# wishygifts.com/bless.html 页面源码
+﻿# wishygifts.com/bless.html 页面源码
 
 来源: https://wishygifts.com/bless.html?from=shop&product=bless
 下载时间: 2026-12-16
