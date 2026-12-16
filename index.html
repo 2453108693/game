@@ -163,11 +163,12 @@
   #customize-btn:focus-visible{outline:2px solid #dfbc71;outline-offset:3px}
   body:not(.in-star) #customize-btn{color:#9a7f8f}
   body:not(.in-star) #customize-btn:hover{color:#c5547c;background:rgba(255,255,255,.35)}
-  /* 进入星河后，笔形按钮排在蛋糕页右下角 5 个按钮的左边 */
-  body.in-star #customize-btn{right:calc(max(22px,env(safe-area-inset-right)) + 268px)}
+  /* 星河场景由 iframe 内的工具栏分配真实按钮位置；同源不可用时，在工具栏上方备用。 */
+  body.in-star #customize-btn{right:max(22px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 55px)}
+  body.in-star.star-inline-customize #customize-btn{visibility:hidden;pointer-events:none}
   @media (max-width:600px){
     #customize-btn{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
-    body.in-star #customize-btn{right:calc(max(14px,env(safe-area-inset-right)) + 268px)}
+    body.in-star #customize-btn{right:max(14px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 50px)}
   }
   @media (min-width:900px){
     body.studio-open #star-frame{width:calc(100% - var(--studio-w))}
@@ -1807,6 +1808,45 @@ document.getElementById('skip-anim').addEventListener('click', skipHeart);
   const toStarBtn = document.getElementById('to-star');
   const backBtn   = document.getElementById('back-btn');
   const starFrame = document.getElementById('star-frame');
+  let starEditorObserver = null;
+
+  // 将定制入口加入星河自己的按钮行，避免固定像素偏移和动态增加的工具重叠。
+  function installStarCustomize() {
+    document.body.classList.remove('star-inline-customize');
+    if (starEditorObserver) { starEditorObserver.disconnect(); starEditorObserver = null; }
+    try {
+      const parentButton = document.getElementById('customize-btn');
+      const doc = starFrame.contentDocument;
+      const toolbar = doc && doc.querySelector('.controls');
+      if (!parentButton || !toolbar) return;
+      let proxy = doc.getElementById('star-customize-proxy');
+      if (!proxy) {
+        proxy = doc.createElement('button');
+        proxy.id = 'star-customize-proxy';
+        proxy.type = 'button';
+        proxy.title = parentButton.title || '定制生日页面';
+        proxy.setAttribute('aria-label', parentButton.getAttribute('aria-label') || '定制生日页面');
+        const icon = parentButton.querySelector('svg');
+        if (icon) proxy.appendChild(icon.cloneNode(true)); else proxy.textContent = '✎';
+        proxy.addEventListener('click', function (event) {
+          event.stopPropagation();
+          parentButton.click();
+        });
+        toolbar.insertBefore(proxy, toolbar.firstChild);
+      }
+      const syncExpanded = function () {
+        proxy.setAttribute('aria-expanded', parentButton.getAttribute('aria-expanded') || 'false');
+      };
+      syncExpanded();
+      if (typeof MutationObserver === 'function') {
+        starEditorObserver = new MutationObserver(syncExpanded);
+        starEditorObserver.observe(parentButton, { attributes: true, attributeFilter: ['aria-expanded'] });
+      }
+      document.body.classList.add('star-inline-customize');
+    } catch (error) {
+      // 不能访问子文档时，保留高一行的定制入口，不拦截其他工具。
+    }
+  }
 
   // 覆盖 onHeartComplete：爱心完成后额外显示「进入星河蛋糕」按钮
   onHeartComplete = function () {
@@ -1859,9 +1899,11 @@ document.getElementById('skip-anim').addEventListener('click', skipHeart);
     // 改用 srcdoc：同源继承父页，iOS Safari / WKWebView 均支持，绕开 null-origin 限制。
 
     // 先显示 iframe（在爱心弹窗之下），等 iframe 加载完成后再移除弹窗，避免过渡黑屏闪烁。
+    document.body.classList.remove('star-inline-customize');
     starFrame.style.display = 'block';
     starFrame.addEventListener('load', function onStarLoad() {
       starFrame.removeEventListener('load', onStarLoad);
+      installStarCustomize();
       popups.forEach(function (el) { el.remove(); }); popups = [];
     }, { once: true });
     // 超时兜底：即使 load 事件未触发也要清理弹窗
@@ -6144,14 +6186,15 @@ body.card-open .stage-tip{position:absolute;left:50%;bottom:76px;transform:trans
 .mic-meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#7cffb2,#9fb6ff);transition:width .06s linear}
 .mic-label{position:absolute;left:50%;bottom:134px;transform:translateX(-50%);z-index:56;color:#fff;font:12px/1.2 var(--sans);opacity:0;transition:opacity .4s ease;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 
-.controls{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:4px}
-.controls button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#aaa9a6;cursor:pointer;touch-action:manipulation;transition:color .16s ease,background-color .16s ease}
+.controls{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:60;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 44px);gap:4px}
+.controls button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#aaa9a6;cursor:pointer;touch-action:manipulation;transition:color .16s ease,background-color .16s ease}
 .controls button:hover{color:#fff6d7;background:#ffffff0a}
 .controls button:active{background:#ffffff14}
 .controls button:focus-visible{outline:2px solid #dfbc71;outline-offset:3px}
 .controls #blow-btn.is-done,.controls #mic-btn.is-done{color:#9fb6ff;background:#ffffff0a}
 .controls #mic-btn.is-active{color:#7cffb2;background:#ffffff0a}
-@media (max-width:600px){.controls{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}}
+@media (max-width:600px){.controls{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));max-width:calc(100% - 28px)}}
+@media (max-width:420px){.controls{gap:3px}.controls button{flex-basis:35px;width:35px;height:38px}}
 .controls svg{grid-area:1/1;pointer-events:none}
 .play-icon,#pause[aria-pressed="true"] .pause-icon{display:none}
 #pause[aria-pressed="true"] .play-icon{display:block}
